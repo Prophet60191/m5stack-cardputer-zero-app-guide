@@ -5,6 +5,8 @@
 - Use the owner's GitHub handle for attribution and no-reply contact; preserve other authors and license terms.
 - Rewrite owner-identifying source/history references and require privacy checks for future exported documents/packages.
 - Privacy maintenance only; no new device qualification or installed-build claim. Historical GitHub caches require separate provider cleanup.
+- Preserve the dated report evidence and record the attribution-only Template patch checksum/CI in a separate amendment; retire the old full bundle rather than relabel its qualification.
+- Refresh the checked 152-page/44-chapter PDF; text, author metadata and all embedded attachments are clear of owner-name variants. All 24 guide tests pass; provider cache/PR removal remains separate.
 
 
 ## 2026-11-30 — Commit the workflow and NFC lessons for GitHub

@@ -141,15 +141,15 @@ behavior. This documentation does not qualify hardware or Windows.
 
 ## Current state
 
-The workflow/NFC-lessons guide update and local Shell adoption are complete, with
-23 guide tests passing; detailed app results remain in the app repositories.
-The latest checked local PDF is `build/nfc-lessons-20261128/pdf/Cardputer-Zero-App-Development-Guide.pdf`
-(151 pages, 44 chapters), with visual review and 55 embedded source files compared
-in `build/nfc-lessons-20261128/validation.json`.
-The owner authorized source commits and GitHub synchronization on 2026-11-30;
-the existing main-branch workflow also publishes the committed online guide.
-Keep the checked local PDF frozen and collect further emulator/reader feedback;
-no app binary release or Store submission follows from this source update.
+The 2026-11-30 publication-privacy maintenance replaces owner attribution with
+the chosen GitHub handle and rewrites the affected source history; old GitHub
+caches/PR references still require provider-assisted removal.
+The latest checked local PDF is `build/privacy-cleanup-20261130/pdf/Cardputer-Zero-App-Development-Guide.pdf`
+(152 pages, 44 chapters), with text, metadata and all attachments checked; the
+dated earlier edition stays private historical evidence.
+All 24 guide tests and the four workflows pass for the report-amendment source;
+preserve its separate historical device evidence, keep the online guide tied to
+committed source, and do not treat source maintenance as a new app qualification.
 
 ## Publication privacy
 
