@@ -9,6 +9,6 @@
   "fixture_sha256": "ac70eb97e9324a17c60d238f76ff90a3efb154f6bb026650ba78ced0c5b9896c",
   "source_repository": "Prophet60191/m5stack-cardputer-zero-mesh-app",
   "source_commit": "f1c2c77b9ccb1a26ff366539af7d51f371a3e8af",
-  "patch_sha256": "22415b644c76d9ec2a15944bca24e8ce4fd785f350c04531d7cf711f4d4a4579",
+  "patch_sha256": "90c372f5cb5cc4cbb1987751f4960f76d15f5c3daae8698dae789e707ce526d0",
   "status": "prepared; not submitted or accepted upstream"
 }

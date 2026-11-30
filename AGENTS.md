@@ -150,3 +150,10 @@ The owner authorized source commits and GitHub synchronization on 2026-11-30;
 the existing main-branch workflow also publishes the committed online guide.
 Keep the checked local PDF frozen and collect further emulator/reader feedback;
 no app binary release or Store submission follows from this source update.
+
+## Publication privacy
+
+Use the owner's GitHub handle `Prophet60191` and GitHub no-reply address for
+owner attribution and package/commit contact. Do not publish the owner's legal
+name or personal email in source, licenses, documentation, PDFs, archives,
+installer metadata or Git authorship. Preserve other contributors' attribution.

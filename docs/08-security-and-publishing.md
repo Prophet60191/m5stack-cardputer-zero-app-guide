@@ -246,3 +246,17 @@ system interpreter. Prefer narrow service capabilities; avoid elevating a shared
 interpreter. Back up private app data, remove only grants actually attributable
 to that app, and preserve shared dependencies, hardware configuration and groups
 needed by other applications.
+
+## Author identity and publication privacy
+
+Use the maintainer's chosen public handle and GitHub no-reply contact consistently
+in copyright notices, package metadata and Git author/committer fields. Preserve
+other authors' notices and license terms. Check PDF text and author metadata,
+archive contents, installers, source attachments, tags and published CI artifacts;
+a current-file search alone does not cover historical exposure.
+
+Removing an identity from current files does not remove old commits or downloads.
+Review every branch/tag, replace or withdraw affected artifacts and coordinate
+history changes before pushing. GitHub cached objects and pull-request references
+may require [provider-assisted removal](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository).
+Do not promise deletion of copies held by other people.
