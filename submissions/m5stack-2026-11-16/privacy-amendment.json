@@ -1,0 +1,10 @@
+{
+  "reviewed_on": "2026-11-30",
+  "scope": "owner-attribution-only",
+  "original_patch_sha256": "22415b644c76d9ec2a15944bca24e8ce4fd785f350c04531d7cf711f4d4a4579",
+  "sanitized_patch_sha256": "90c372f5cb5cc4cbb1987751f4960f76d15f5c3daae8698dae789e707ce526d0",
+  "guide_commit": "e5bf6cb27eba25b72bebbc3a2eb8a2f593387ee7",
+  "ci_run_id": 46512331962,
+  "ci_conclusion": "success",
+  "ci_url": "https://github.com/Prophet60191/m5stack-cardputer-zero-app-guide/actions/runs/46512331962"
+}

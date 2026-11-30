@@ -73,3 +73,13 @@ The report is [CC BY 4.0](../../LICENSE). Template/input code remains MIT; Mesh
 source retains its MIT/GPL split and bundled-component notices. Full notices are
 included rather than relicensing third-party material. Review remaining physical
 checks and existing PR #4 before any upstream submission.
+
+## Privacy amendment — 2026-11-30
+
+The original dated source/device evidence remains historical and unchanged.
+The current Template patch changes owner attribution only; its new checksum and
+successful desktop/native-arm64 CI are recorded separately in
+[the privacy amendment](privacy-amendment.json). The report-only reading copy uses
+that explicit mapping. The old full review bundle is retired; generating a new
+full bundle requires fresh source/CI/device evidence rather than relabeling the
+old qualification.

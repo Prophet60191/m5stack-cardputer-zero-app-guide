@@ -185,3 +185,11 @@ No acceptance, official endorsement or upstream submission is claimed.
 - [Official 32-symbol map](https://github.com/CardputerZero/launcher/blob/4c05b444cb977cb90e2f33eb4c8261226e370713/ext_components/cp0_lvgl/src/cp0/cp0_keyboard_keymap.c)
 - [Mesh source and tests](https://github.com/Prophet60191/m5stack-cardputer-zero-mesh-app/tree/f1c2c77b9ccb1a26ff366539af7d51f371a3e8af)
 - [General guide, optional project recipes and preserved lessons](https://github.com/Prophet60191/m5stack-cardputer-zero-app-guide)
+
+## Publication privacy amendment — 30 November 2026
+
+This remains the dated engineering report, with its original qualification scope.
+Owner attribution in the current Template contribution now uses the maintainer
+handle. A separate reviewed amendment records its new patch hash and successful
+desktop/native-arm64 CI; this does not requalify a device or revive the retired
+historical full submission bundle.

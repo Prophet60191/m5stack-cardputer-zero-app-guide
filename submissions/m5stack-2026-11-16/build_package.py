@@ -30,13 +30,34 @@ def git(repo, *args):
     return subprocess.check_output(["git", "-C", str(repo), *args], text=True).strip()
 
 
-def validate_evidence(meta, evidence, proposal):
+def reviewed_patch_hash(meta, evidence, proposal, privacy=None):
+    original = meta["template_patch_sha256"]
+    current = proposal["patch_sha256"]
+    if evidence["template_patch_sha256"] != original:
+        raise ValueError("Template patch/evidence differ")
+    if original == current:
+        return original
+    fields = {"reviewed_on", "scope", "original_patch_sha256", "sanitized_patch_sha256",
+              "guide_commit", "ci_run_id", "ci_conclusion", "ci_url"}
+    if not privacy or set(privacy) != fields or privacy["scope"] != "owner-attribution-only":
+        raise ValueError("Template patch/evidence differ; reviewed privacy amendment required")
+    if privacy["original_patch_sha256"] != original or privacy["sanitized_patch_sha256"] != current:
+        raise ValueError("Privacy amendment patch mismatch")
+    if privacy["ci_conclusion"] != "success" or not re.fullmatch(r"[a-f0-9]{40}", privacy["guide_commit"]):
+        raise ValueError("Privacy amendment needs successful exact-patch CI")
+    if type(privacy["ci_run_id"]) is not int or privacy["ci_run_id"] <= 0:
+        raise ValueError("Invalid privacy-amendment CI run")
+    if privacy["ci_url"] != f"{REPO}/actions/runs/{privacy['ci_run_id']}":
+        raise ValueError("Unexpected privacy-amendment CI link")
+    return current
+
+
+def validate_evidence(meta, evidence, proposal, privacy=None):
     if evidence["mesh_source"] != meta["mesh_commit"]:
         raise ValueError("Mesh evidence source differs from the report")
     if evidence["template_baseline"] != meta["template_commit"]:
         raise ValueError("Template evidence source differs from the report")
-    if meta["template_patch_sha256"] != proposal["patch_sha256"] or evidence["template_patch_sha256"] != proposal["patch_sha256"]:
-        raise ValueError("Template patch/evidence differ")
+    reviewed_patch_hash(meta, evidence, proposal, privacy)
     if set(evidence) != {"reviewed_on", "mesh_source", "template_baseline", "template_patch_sha256",
                         "local", "mesh_ci", "installed_mesh", "limits", "upstream_submission"}:
         raise ValueError("Use only the reviewed evidence fields; exclude raw device state")
@@ -228,11 +249,16 @@ def main():
     meta=json.loads((HERE/"revisions.json").read_text())
     evidence=json.loads((HERE/"evidence.json").read_text())
     proposal=json.loads((TEMPLATE/"upstream.json").read_text())
-    validate_evidence(meta,evidence,proposal)
-    if digest(TEMPLATE/"keyboard.patch") != meta["template_patch_sha256"] or digest(HERE/"mesh-input-maintenance.patch") != meta["mesh_patch_sha256"]:
+    amendment=HERE/"privacy-amendment.json"
+    privacy=json.loads(amendment.read_text()) if amendment.exists() else None
+    validate_evidence(meta,evidence,proposal,privacy)
+    patch_hash=reviewed_patch_hash(meta,evidence,proposal,privacy)
+    if digest(TEMPLATE/"keyboard.patch") != patch_hash or digest(HERE/"mesh-input-maintenance.patch") != meta["mesh_patch_sha256"]:
         raise ValueError("Review patch bytes differ from revisions.json")
     sha=git(ROOT,"rev-parse","HEAD")
     if not args.report_only:
+        if patch_hash != meta["template_patch_sha256"]:
+            raise ValueError("The historical full bundle is retired after privacy maintenance; prepare fresh source/CI/device evidence before a new bundle")
         if not all((args.mesh_repo,args.template_repo,args.ci_evidence)):
             parser.error("A full bundle requires exact local source checkouts and completed CI evidence")
         if git(ROOT,"status","--porcelain","--untracked-files=all"):

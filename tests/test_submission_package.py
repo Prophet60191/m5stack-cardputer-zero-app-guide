@@ -26,6 +26,21 @@ class SubmissionPackageTests(unittest.TestCase):
     def test_valid_allowlisted_evidence_passes(self):
         PACKAGE.validate_evidence(self.meta,self.evidence,self.proposal)
 
+    def test_privacy_amendment_preserves_historical_evidence_and_requires_matching_ci(self):
+        self.proposal["patch_sha256"]="e"*64
+        amendment={"reviewed_on":"2026-11-30","scope":"owner-attribution-only",
+            "original_patch_sha256":"c"*64,"sanitized_patch_sha256":"e"*64,
+            "guide_commit":"f"*40,"ci_run_id":42,"ci_conclusion":"success",
+            "ci_url":"https://github.com/Prophet60191/m5stack-cardputer-zero-app-guide/actions/runs/42"}
+        with self.assertRaises(ValueError):PACKAGE.validate_evidence(self.meta,self.evidence,self.proposal)
+        PACKAGE.validate_evidence(self.meta,self.evidence,self.proposal,amendment)
+        self.assertEqual(self.evidence["template_patch_sha256"],"c"*64)
+        for key,value in (("sanitized_patch_sha256","0"*64),("ci_conclusion","in_progress"),
+                          ("ci_url","https://example.test/unreviewed"),("scope","arbitrary-code-changes")):
+            changed=copy.deepcopy(amendment);changed[key]=value
+            with self.subTest(key=key),self.assertRaises(ValueError):
+                PACKAGE.validate_evidence(self.meta,self.evidence,self.proposal,changed)
+
     def test_incomplete_or_wrong_source_is_refused(self):
         for changed in ("source","ci","installed"):
             record=copy.deepcopy(self.evidence)
