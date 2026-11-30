@@ -53,6 +53,24 @@ The earlier NFC Tools render served as the visual reference for the position
 bar. The shell’s implementation controls when it appears. This is a reusable
 pattern; do not infer conformance from an older app screenshot.
 
+## Locked: horizontal overflow in list and task rows
+
+Agreed 2026-11-28: avoid wrapping list/task text where practical. Keep each
+label, value and helper/error lane on one line; overflowing text on the selected
+row moves horizontally using the toolkit's native label animation. Inactive rows
+use static ellipses. Keep full stored values and editor text; flatten embedded
+line breaks only in a display copy. Structured reports and reading pages can
+retain meaningful multiline text.
+
+Do not borrow Left/Right from value editing or change Up/Down selection, wrap,
+Help, Back, action footers or confirmation ownership. Animate only the selected
+row, stop hidden/deselected/destroyed labels, and avoid restarting unchanged text
+on every redraw. Verify actual horizontal movement, both themes and maximum
+names, including at the top, middle and end of a long list. This is the owner's
+presentation preference, not an official platform rule. The
+[NFC Tools case study](case-studies/nfc-tools.md) records its first measured
+implementation; the Shell adopts the text behavior while retaining row reuse.
+
 ## Locked: On/Off setting rows
 
 Agreed 2026-11-18: display the setting's **On** or **Off** value as text on the

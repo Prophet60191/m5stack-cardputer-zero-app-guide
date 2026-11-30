@@ -18,6 +18,20 @@ and use its README for the clone, simulator, build and install commands. This
 page is the source of truth for how the pieces fit, what to customize, and
 what to verify.
 
+Watch previews keep appearance preferences in the configured build's
+`.preview/config` and a private runtime directory in `.preview/run`, separate
+from the normal user configuration. Each build is independent; `--fresh`
+resets the session checkpoint rather than the appearance preference. Direct
+binary launches retain normal user settings unless explicitly isolated.
+See the [development workflow](development-workflow.md) for the full improvement
+and acceptance process. This preview-isolation update is locally prepared;
+publication and device acceptance remain separate steps.
+
+The local 2026-11-28 follow-up adds selected-row horizontal overflow and safer
+appearance saves. It is uncommitted and has not been installed on the device.
+The Shell checkout's `docs/nfc-lessons-20261128.md` records the local evidence. Local tests
+cover native animation and save failures; hardware acceptance remains deferred.
+
 ## Start without extra moving parts
 
 1. Run the unchanged shell in the desktop simulator. Move left from Start
@@ -131,6 +145,24 @@ Choose the row layout separately:
 Use F/X or Up/Down to move through either kind of list. Wrap at the ends,
 keep the selected row visible, and leave the header and footer stationary.
 These are the shell’s defaults, not Cardputer Zero requirements.
+
+### Selected-row text and preferences
+
+List titles, values and helper/error text stay in fixed-height single-line lanes.
+Overflowing selected text scrolls horizontally using LVGL; inactive rows use
+ellipses. Full data/editor text stays intact. The shared list still reuses three
+or four visible row objects and preserves its stripe, chevrons, overflow marker
+and key ownership. Use [the preference record](ui-preferences.md#locked-horizontal-overflow-in-list-and-task-rows)
+for the presentation contract. The detail reader below intentionally keeps
+multiline text.
+
+`src/shared/page_shell.h` now carries per-row text state. It is a host/structure
+change: close and reopen a watch preview after editing it. It is deliberately
+excluded from the two-file hot-reload set, avoiding an incompatible live object
+layout. Appearance saves use atomic same-directory replacement and private 0600
+files on the tested POSIX platforms; failure stays pending for bounded retry.
+Existing comments and unrelated settings remain. Windows has a separate native
+replacement branch, but this pass does not qualify its runtime or ACL behavior.
 
 ### Detail pages
 

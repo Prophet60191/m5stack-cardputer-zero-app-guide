@@ -44,6 +44,7 @@ nav:
   - Contents: index.md
   - Start here:
       - Reading routes: docs/start-here.md
+      - Development workflow: docs/development-workflow.md
       - Reusable App Shell: docs/app-shell.md
       - First app: docs/first-app.md
       - First device app: docs/first-device-app.md
@@ -78,5 +79,6 @@ nav:
       - UI preferences: docs/ui-preferences.md
       - Store readiness: docs/store-readiness.md
       - Lesson index: docs/lesson-index.md
+      - NFC Tools case study: docs/case-studies/nfc-tools.md
       - Mesh case study: docs/case-studies/mesh.md
       - Tick & Bell: docs/case-studies/tick-bell.md

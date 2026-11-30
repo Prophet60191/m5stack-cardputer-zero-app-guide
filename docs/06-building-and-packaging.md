@@ -424,6 +424,36 @@ downloads remain: Docker/toolchains, OS packages and accounts are external.
 Offline builds need named caches/images prepared first; claim a zero-download
 first build only when supplied and tested.
 
+## Verify source archives and saved state
+
+Before distributing a source/archive pair, enumerate the intended files and
+compare extracted bytes and hashes with that exact source snapshot, including
+handoff/build documents and dependency corrections. Then build/test the extracted
+archive offline. A successful compile can miss truncated documentation or an
+omitted file; a matching archive filename is insufficient. The
+[NFC archive check](case-studies/nfc-tools.md#verify-the-artifact-pair) found this
+problem before publication. Exclude runtime state, private logs and build caches.
+
+Test an update from the supported baseline, reinstall and removal/purge in a
+disposable environment. Seed synthetic settings with comments, unrelated keys
+and other sections, and compare the entire expected file after installation and
+a real app save/reopen. Check directory/file ownership and modes as the normal
+user. A package-manager check alone does not prove the application saves safely;
+a theme-only assertion does not prove other settings survived. Keep logical
+record checks for databases and do not equate unchanged file size with preserved
+data.
+
+For POSIX atomic preference replacement, use an exclusive same-directory private
+temporary file, handle short writes/EINTR, sync, check close, rename and sync the
+directory. Resolve a bare filename's parent as `.`. Keep failed saves pending and
+retry at bounded intervals; acknowledge only successful persistence. A failure
+before rename must preserve the last good file; a directory-sync failure after
+rename can leave durability uncertain even though the new bytes are visible.
+Do not promise rollback for every failure. Atomic replacement alone does not
+serialize concurrent read/modify/write transactions; add ownership/locking when
+multiple writers are supported. Windows needs its own replacement and access
+control checks. Test platform claims rather than inheriting POSIX evidence.
+
 ## Document the operator's whole lifecycle
 
 A dependency change is incomplete if only the code and release notes are updated.

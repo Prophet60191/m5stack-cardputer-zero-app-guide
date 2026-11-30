@@ -1,5 +1,44 @@
 # Changelog
 
+## 2026-11-30 — Commit the workflow and NFC lessons for GitHub
+
+- Owner authorizes committing all outstanding guide/workflow/UI-preference and Shell/NFC lesson updates and pushing the existing repository. Its main-branch workflow publishes the committed online guide.
+- All 23 tests pass in offline Debian with the pinned catalog; retain the checked 151-page PDF and embedded-source evidence as the dated local edition.
+- No app/device operation, binary release, Store submission or Drive publication is part of this source synchronization.
+
+## 2026-11-28 — Session wrap and resume point
+
+- Replace repeated session-status blocks with durable validation/publication conventions and a concise current-state handoff.
+- Point future work to [the NFC case](docs/case-studies/nfc-tools.md), the existing validation receipt and the checked 151-page PDF; preserve the pinned catalog and local publication boundary.
+- Record emulator/reader feedback and later owner-authorized acceptance as the next steps; no new app tests, PDF rebuild, device access or publication during this documentation-only wrap.
+
+## 2026-11-28 — Preserve NFC review and improvement lessons
+
+- Lock selected-row horizontal overflow and inactive ellipses as a personal preference, preserving full data, editors and navigation. Document the local Shell adoption without a cross-app or hardware qualification claim.
+- Add the NFC worked example: distinguish fast data helpers from complete menu/key handling, explain bounded native layout, retain the saved-list timing regression and review intentional visual changes.
+- Expand conditional numeric/buffer/import/helper validation, atomic save failure semantics, complete preference preservation and exact source/archive comparison checks. Record the Shell's task-owned text adaptation after real focus/redraw tests exposed a parallel DOT-buffer stall.
+- Link the case from the reading routes, lesson index, website configuration and PDF builder. All 23 offline guide tests pass; the 151-page/44-chapter PDF and changed pages are checked, with 55 embedded source files byte/hash-matched.
+- Local uncommitted preparation only; no device access, website/Drive publication, push or submission. Earlier dirty guide work is preserved.
+
+## 2026-11-28 — App Shell preview settings boundary
+
+- Explain per-build watch-mode preferences/runtime isolation and the difference between session reset and appearance settings.
+- Link the reusable improvement workflow; Shell-specific test and acceptance evidence stays in its repository. Local preparation, no publication.
+
+## 2026-11-28 — Practices to avoid in future apps
+
+- Add the explicit avoid/instead/exception lessons to the reusable workflow: redundant rendering/storage/events, socket work and shutdown, unstable identity, unchecked readings and preview assumptions.
+- Distinguish observed Mesh defects from design cautions; do not turn modularity or a full rebuild into blanket prohibitions. Preserve narrow evidence and pending hardware acceptance.
+- Link the lessons from the lesson index; local link/anchor and whitespace checks pass. Refresh the 147-page PDF and visually review pages 17–19. No app/device change, commit or publication.
+
+## 2026-11-28 — Reusable development and improvement workflow
+
+- Add a permanent end-to-end workflow and copyable project checklist, linked from the front page, beginner route, lesson index and website navigation.
+- Connect official-foundation evaluation, isolated simulators, measured optimization, targeted regressions, publication safety, offline arm64 packaging, device acceptance and release handoff.
+- Preserve personal design/architecture choices and optional peripheral recipes; do not prescribe a supervisor for every app or claim new shared components.
+- Include the workflow in the offline PDF edition. Local documentation only; device installation, commits, publication and GitHub updates await the coordinated acceptance phase.
+- Validation: all 23 guide/preflight tests pass in offline Debian using the pinned catalog; local Markdown links/anchors and whitespace checks pass. Rebuilt the 145-page/43-chapter PDF and visually reviewed its cover and five new workflow pages.
+
 ## 2026-11-27 — Standalone system keys
 
 - Reuse pinned official mixer/Pulse sources for normal-user standalone system actions; shared-runtime apps retain their official handlers.

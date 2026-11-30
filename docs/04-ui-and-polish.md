@@ -66,6 +66,29 @@ approaches:
 Reuse *one* well-made list screen for every list (menus, item lists), rather than a different layout
 per page.
 
+## Long text without taller rows
+
+For the owner's apps, follow the [horizontal-overflow preference](ui-preferences.md#locked-horizontal-overflow-in-list-and-task-rows):
+selected labels, values and helper/error lanes scroll horizontally; inactive
+rows show static ellipses. Keep each lane a fixed height. A long name must not
+make one row taller than the viewport. Preserve full values in storage and
+editors; only presentation copies flatten line breaks. Reading pages and
+structured reports may keep useful multiline text.
+
+Use native label animation, scoped to the selected row. Do not restart it when
+text and mode are unchanged; stop it on deselection, hiding and destruction.
+Test actual X movement with no Y movement, animation cleanup, selection/wrap,
+maximum strings and fixed header/footer regions in both themes. Setting a long
+mode flag alone does not prove movement. Review intentional visual differences
+against the new contract instead of demanding equality with obsolete wrapping.
+
+With parallel LVGL drawing, queued text must stay immutable until its task ends.
+DOT processing can edit a label's buffer; the Shell's expanded focus/redraw test
+exposed a worker stall when a line range outlived that buffer content. It now uses
+public draw-task events and task-owned text snapshots. Verify ownership and
+cleanup and retain the actual redraw regression; a mode flag or static screenshot
+would miss this transition. See the [NFC follow-up](case-studies/nfc-tools.md#implement-and-verify-the-text-preference).
+
 ## Forms, clear outcomes and persistent actions
 
 A complete form can serve as its own review. Do not require another summary page
@@ -216,6 +239,13 @@ and refresh age labels. Device GPS and camera details belong in
 
 ## Persistence and redraws
 
+Use the [development and improvement workflow](development-workflow.md#5-measure-before-optimizing-then-make-focused-changes)
+for the baseline, targeted regression and before/after evidence sequence. Validate
+numeric telemetry before casts or drawing; impossible readings must stay unknown.
+When suppressing identical snapshots, compare all meaningful fields and still
+apply changed retention/filter policy. Avoid disk writes on pure reads only when
+mutation and failure-recovery paths remain complete.
+
 Debounce text saves by a pause in typing, flush at defined navigation/close
 boundaries and keep rejected edits recoverable. Do not serialize local saves
 behind unrelated slow hardware jobs. Quiet hours need local-time and midnight
@@ -245,6 +275,21 @@ lifetime and test destruction as well as stale/future-time boundaries. Unknown
 state must remain unknown after disconnect. Poll only the device facts actually
 displayed. Measure operation counts separately from timing, using the same build
 and data before/after; qualify device performance separately from host results.
+
+## Measure pending layout work as well as row creation
+
+An apparently local LVGL size/layout query can flush pending work for the whole
+screen. Calling it while constructing each row can repeat earlier layout work
+and approach quadratic cost. Prepare navigation/data once per render, inspect
+layout-completion counts and measure the complete input-to-menu path. Flush at
+bounded construction boundaries only when the workload demonstrates a need;
+keep callbacks tied to their owners.
+
+The [NFC worked example](case-studies/nfc-tools.md#measure-the-complete-action)
+needed bounded layout batches in its existing all-row renderer. That does not
+make its batch size a universal setting. The App Shell already reuses only
+three or four visible rows; preserve that smaller object set and update it in
+place. Do not port an all-record renderer or add an abstraction to copy a result.
 
 ## Keep context and keyboard help readable
 

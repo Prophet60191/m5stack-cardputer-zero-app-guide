@@ -82,6 +82,11 @@ CLI/running-version/private snapshot verification. The lesson index points to
 Mesh 0.1.15 evidence. These are documented lessons, not extracted components or
 new device qualification; preserve the official-foundation evaluation rule.
 
+The reusable end-to-end process lives in docs/development-workflow.md. Link
+from project handoffs rather than maintaining copies. Preserve official-source
+use/adapt/depart evaluation and separate simulator, offline arm64, hardware and
+release evidence. Mesh 2026-11-28 results are local-only, not device qualification.
+
 For first-time builders, start with docs/start-here.md and docs/first-app.md,
 which build the existing official Template counter at pinned revisions. Keep
 this small example separate from release-ready identity/package requirements;
@@ -116,3 +121,32 @@ this earlier MESH collision as a current blocker or duplicate app status here.
 Current standalone system-key recipe: docs/keyboard-system-actions.md and
 contributions/template-system-keys. The decoder remains a focused adaptation;
 shared-runtime apps reuse official global handling. Do not add duplicate handlers.
+
+## Validation and publication conventions
+
+Use `build/push-validation-store-packages` for the pinned catalog when running
+the offline guide/preflight tests; `build/store-packages` is a historical revision.
+Generated PDFs, logs and source snapshots stay under ignored build directories.
+The committed-source website builder cannot publish dirty chapters; a wrap does
+not authorize committing, pushing, website/Drive publication or a submission.
+
+The [workflow](docs/development-workflow.md) is the maintained process, including
+its avoid/instead/exception lessons; keep general rules there and app-specific
+evidence in each app. Read [UI preferences](docs/ui-preferences.md) for the locked
+horizontal text behavior and [the NFC case](docs/case-studies/nfc-tools.md) for
+complete-action/native-layout measurements, conditional validation/helper lessons
+and source/archive checks. Preserve Shell row reuse and task-owned draw text;
+record actual redraw/cleanup checks rather than assuming a long-mode flag proves
+behavior. This documentation does not qualify hardware or Windows.
+
+## Current state
+
+The workflow/NFC-lessons guide update and local Shell adoption are complete, with
+23 guide tests passing; detailed app results remain in the app repositories.
+The latest checked local PDF is `build/nfc-lessons-20261128/pdf/Cardputer-Zero-App-Development-Guide.pdf`
+(151 pages, 44 chapters), with visual review and 55 embedded source files compared
+in `build/nfc-lessons-20261128/validation.json`.
+The owner authorized source commits and GitHub synchronization on 2026-11-30;
+the existing main-branch workflow also publishes the committed online guide.
+Keep the checked local PDF frozen and collect further emulator/reader feedback;
+no app binary release or Store submission follows from this source update.

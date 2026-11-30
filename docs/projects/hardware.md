@@ -20,6 +20,23 @@ Stop/reap children before restoring shared hardware. Do not kill unrelated owner
 or reset system configuration to make a probe succeed. Test ordinary close,
 initialization failure and interruption with fake resources before device work.
 
+## Fixed helper processes
+
+When a peripheral requires a child helper, select a fixed executable and reviewed
+arguments; validated intent must not become an arbitrary shell command. Bound
+request/output bytes and time, handle partial writes and EOF, suppress SIGPIPE,
+and close pipe ends deterministically. A stalled request writer can block just
+as a stalled response reader can. Cancellation should close owned resources,
+terminate when needed, escalate after a bounded grace interval and reap the exact
+child. RAII can protect failure paths, including failed startup.
+
+Exercise helper failures with synthetic children before accessing hardware.
+Successful pipe/process cleanup is not proof that persistent RF, power or mux
+state was restored; that requires the resource-owner design and physical checks
+above. These are optional helper lessons from the
+[NFC review](../case-studies/nfc-tools.md#conditional-reuse-lessons), not a new
+privileged backend or a requirement for the App Shell.
+
 ## Acceptance checks
 
 Check missing/busy hardware behavior and shared-resource transitions using the

@@ -53,6 +53,13 @@ with real state to preserve, follow the [Tick & Bell upgrade walkthrough](docs/u
 If a build runs on your desktop but not on the device, start with
 [symptom-first troubleshooting](docs/device-app-troubleshooting.md).
 
+For a complete project or an existing app, use the
+**[App development and improvement workflow](docs/development-workflow.md)**: official-source
+evaluation, isolated previews, measured improvements, package checks, device
+acceptance and a copyable handoff checklist. This is its permanent home.
+The [NFC Tools worked example](docs/case-studies/nfc-tools.md) shows why measuring
+the complete menu action, native layout and preferred text behavior matters.
+
 Returning with a specific task? Use the [project selector](docs/projects/README.md).
 Use the chapters below as a reference. Library decisions and historical Mesh
 lessons are separate resources further down this page.

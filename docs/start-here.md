@@ -13,6 +13,11 @@ for **CardputerZero running Debian**, not the ESP32 Cardputer or Cardputer ADV.
 - **Try one small exercise:** Use the counter route below to learn the build
   and input basics without adopting the shell.
 
+Building a full app or improving one that already exists? Follow the
+[development and improvement workflow](development-workflow.md), with a reusable
+checklist for preserving features/data and distinguishing simulator, package and
+device acceptance. Keep the counter route below small.
+
 ## The short route
 
 1. **Define one useful task.** Write down what the user can do, what data survives

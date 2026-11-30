@@ -81,6 +81,24 @@ socket or radio daemon merely to satisfy this list:
 The meta-lesson: **have someone (or something) review it who isn't you**, before you publish. An
 author is blind to their own omissions.
 
+## Validate before narrowing, masking or allocating
+
+For JSON integers, validate signedness, the full-width value and the field's
+range before narrowing to an enum, byte or smaller integer. Large unsigned values
+must not wrap into an accepted choice. Check the whole required buffer length
+and ordered address ranges before masking a trailer or forming iterators. Damaged
+imports must fail without replacing a valid saved record. Exercise these paths
+through the real importer/exporter, not only a parser helper.
+
+For imported files, check the opened object is regular and enforce a byte bound
+while reading; a pathname size check before opening can race and a file can grow.
+Avoid blocking on FIFOs and reject unsupported symlink paths as the app's trust
+boundary requires. Bound decoded records/allocations too. Optional fixed-helper
+processes need bounded request/output pipes, absolute deadlines and owned cleanup;
+see the [hardware helper recipe](projects/hardware.md#fixed-helper-processes).
+The [NFC review](case-studies/nfc-tools.md#conditional-reuse-lessons) illustrates
+these conditional checks without making NFC or a helper mandatory for other apps.
+
 ## No secrets, ever
 
 - No keys, tokens, passwords, or private channel material in the repo or the `.deb`.

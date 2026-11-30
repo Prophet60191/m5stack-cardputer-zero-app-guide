@@ -10,6 +10,11 @@ A one-time block-by-block audit checked all 30 moved lesson blocks against
 [the previous guide revision](https://github.com/Prophet60191/m5stack-cardputer-zero-app-guide/tree/a7ddc7ff73e71a32c71b68bbc87290af73424eea).
 General chapters retain their existing paths and forwarding headings where needed.
 
+The [development and improvement workflow](development-workflow.md) connects these
+lessons into a repeatable sequence with a copyable project handoff.
+
+For pitfalls and justified exceptions, see [what to avoid](development-workflow.md#what-to-avoid-and-when-an-exception-is-justified).
+
 | Lesson learned | General rule / optional detail |
 |---|---|
 | Guardian, ownership lock, service lifecycle and abrupt death | [Architecture](03-architecture.md#why-a-separate-supervisor), [hardware](projects/hardware.md), [Mesh evidence](case-studies/mesh.md) |
@@ -31,6 +36,14 @@ General chapters retain their existing paths and forwarding headings where neede
 | MIT/GPL distribution choices and complete notices | [General licensing](08-security-and-publishing.md#licensing-including-the-mitgpl-split), [actual Mesh choice](case-studies/mesh.md#licensing-choices-in-this-application) |
 | arm64 package CI, exact running-code verification and installed privileges | [Build/install checks](06-building-and-packaging.md), [Store checklist](store-readiness.md) |
 | Store policy pins, permissions, accepted paths and non-publishing checks | [Store readiness](store-readiness.md), [preflight](../tools/README.md) |
+
+The [NFC Tools worked example](case-studies/nfc-tools.md) adds complete-action
+measurement, bounded native layout, selected-row horizontal text, strict numeric/
+buffer validation and source-archive comparison. Reusable rules live in
+[UI polish](04-ui-and-polish.md#long-text-without-taller-rows),
+[packaging/state checks](06-building-and-packaging.md#verify-source-archives-and-saved-state),
+[validation](08-security-and-publishing.md#validate-before-narrowing-masking-or-allocating)
+and the optional [helper recipe](projects/hardware.md#fixed-helper-processes).
 
 For historical discussions or full earlier wording, use Git history. For an
 implementation claim, follow the pinned app evidence rather than assuming a
